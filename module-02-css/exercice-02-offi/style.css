@@ -66,6 +66,8 @@ img{
     --color-bleu-cyan-doux: rgb(44, 125, 145);
     --color-orange-lighter: rgb(247, 104, 55);
     --color-orange-darker: rgb(208, 67, 19);
+    /* Ajoutée par Claude (IA) : second orange pour alterner les blocs, contraste d'environ 6,7 avec le blanc */
+    --color-orange-fonce: rgb(168, 50, 10);
     --color-rose-saumon: rgb(226, 148, 142);
     --color-rose-mauve: rgb(196, 144, 170);
     --color-vert-clair: rgb(192, 224, 159);
@@ -329,6 +331,13 @@ main{
     margin-right: auto;
 }
 
+/* Style pour la section 1 : carrousel et pub */
+
+.section-1{
+    display: flex;
+    justify-content: space-between;
+}
+
 /* Style pour le carrousel section 1 */
 
 .carrousel-img{
@@ -379,7 +388,390 @@ main{
     font-size: large;
 }
 
+/* ==================================================================== */
+/* DÉBUT DU CODE GÉNÉRÉ PAR CLAUDE (IA) LE 02/12/2026                    */
+/* Reste de la page (ex-TODO 3.4) : version mobile ici, version          */
+/* ordinateur dans le second @media en bas du fichier.                   */
+/* ==================================================================== */
+
+/* Section 2 : nombre de films, filtres en pilules, texte de présentation */
+
+.section-2{
+    padding: var(--espace-l) var(--espace-s);
+    text-align: center;
+}
+
+.nombre-films p{
+    color: var(--color-orange-darker);
+    font-size: 2rem;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: var(--espace-m);
+}
+
+.nombre-films span{
+    display: block;
+    font-weight: 700;
+}
+
+.menu-infos-cine-1 ul{
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-xs);
+    max-width: 20rem;
+    margin: 0 auto var(--espace-m);
+}
+
+/* Les filtres en forme de pilule : un border-radius plus grand que la moitié de la hauteur */
+
+.menu-infos-cine-1 a{
+    display: block;
+    padding: var(--espace-xs) var(--espace-s);
+    border-radius: var(--espace-l);
+    background-color: var(--color-bleu-roi);
+    color: var(--color-white);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: var(--font-size-s);
+    font-weight: 700;
+}
+
+/* Le bouton "Afficher" est plus foncé que les filtres */
+
+.menu-infos-cine-1 li:last-child a{
+    background-color: var(--color-bleu-ocean-profond);
+}
+
+.text-infos-cine h1{
+    font-size: 1.5rem;
+    line-height: 1.3;
+    margin-bottom: var(--espace-xs);
+}
+
+.text-infos-cine-1 p{
+    font-size: var(--font-size-s);
+    line-height: 1.5;
+    margin-bottom: var(--espace-m);
+}
+
+.menu-infos-cine-2 a{
+    display: block;
+    padding: var(--espace-xxs);
+    color: var(--color-bleu-roi);
+    text-decoration: none;
+}
+
+/* Titres des sections 3, 4 et 5 */
+
+.section-3 h2,
+.section-4 h2,
+.section-5 h2{
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding-bottom: var(--espace-s);
+    margin-bottom: var(--espace-m);
+}
+
+/* Section 3 : rangée défilante des sorties de la semaine */
+
+.section-3{
+    padding: var(--espace-l) var(--espace-s);
+}
+
+.section-3 h2{
+    color: var(--color-orange-darker);
+    border-bottom: 1px solid var(--color-orange-darker);
+}
+
+/* overflow-x: auto fait défiler la rangée seule, pas toute la page */
+
+.films-sorties-semaine{
+    display: flex;
+    gap: var(--espace-s);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: var(--espace-s);
+}
+
+/* flex-shrink: 0 empêche les affiches de rétrécir pour tenir dans la largeur */
+
+.films-sorties-semaine figure{
+    flex-shrink: 0;
+    width: 7.5rem;
+    scroll-snap-align: start;
+}
+
+.films-sorties-semaine img{
+    display: block;
+    width: 100%;
+}
+
+.films-sorties-semaine figcaption{
+    margin-top: var(--espace-xs);
+    font-size: var(--font-size-s);
+    line-height: 1.3;
+    color: var(--color-orange-darker);
+}
+
+/* Section 4 : blocs colorés (populaires, avis du public, avant-premières, genre) */
+
+/* Chaque bloc est une grille de 3 colonnes : le titre et le film vedette prennent toute la largeur, les 3 suggestions une colonne chacune.
+   align-content: start : quand un bloc est plus haut que son contenu (il prend la hauteur de son voisin),
+   les rangées restent en haut au lieu de s'étirer */
+
+.section-4 > section{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-content: start;
+    gap: var(--espace-s);
+    padding: var(--espace-l) var(--espace-s);
+    color: var(--color-white);
+}
+
+/* Les deux oranges en damier : blocs 1 et 4 d'un ton, blocs 2 et 3 de l'autre */
+
+.section-4 > section:nth-child(1),
+.section-4 > section:nth-child(4){
+    background-color: var(--color-orange-darker);
+}
+
+.section-4 > section:nth-child(2),
+.section-4 > section:nth-child(3){
+    background-color: var(--color-orange-fonce);
+}
+
+/* grid-column: 1 / -1 : de la première à la dernière ligne de la grille, donc toute la largeur */
+
+.section-4 h2{
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--color-white);
+    margin-bottom: 0;
+}
+
+.section-4 h3{
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* Film vedette et avis du public : affiche à gauche, texte à droite.
+   grid-template-rows: auto 1fr : la 2e rangée prend la hauteur en trop de l'affiche,
+   donc le texte reste collé sous le titre */
+
+.film-vedette,
+.film-avis-public article{
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    grid-template-rows: auto 1fr;
+    gap: var(--espace-xs) var(--espace-s);
+    align-items: start;
+    align-content: start;
+}
+
+/* L'affiche occupe deux rangées : le titre et le texte se placent à sa droite */
+
+.film-vedette img,
+.film-avis-public img{
+    display: block;
+    grid-row: span 2;
+}
+
+/* Fond noir transparent : il fonce l'orange, donc le contraste reste bon */
+
+.film-vedette p,
+.avis-public-info{
+    padding: var(--espace-s);
+    background-color: rgb(0 0 0 / 0.15);
+    font-size: var(--font-size-s);
+    line-height: 1.5;
+}
+
+.film-suggestion{
+    text-align: center;
+    font-size: var(--font-size-s);
+}
+
+.film-suggestion img{
+    display: block;
+    margin: 0 auto var(--espace-xs);
+}
+
+.section-4 .film-suggestion h3{
+    font-weight: 400;
+}
+
+/* Bloc de l'avis : toute la largeur, sous l'affiche */
+
+.avis-public-info{
+    grid-column: 1 / -1;
+}
+
+.avis-public-info blockquote{
+    margin-bottom: var(--espace-xs);
+}
+
+.avis-public-info cite{
+    font-weight: 700;
+    margin-right: var(--espace-xs);
+}
+
+.avis-public-info p{
+    display: inline;
+    font-style: italic;
+}
+
+/* Section 5 : actualités cinéma */
+
+.section-5{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espace-m);
+    padding: var(--espace-l) var(--espace-s);
+}
+
+.section-5 h2{
+    grid-column: 1 / -1;
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+
+/* aspect-ratio + object-fit : image au format paysage, recadrée sans être déformée */
+
+.actu-cine img{
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+.actu-cine h3{
+    margin-top: var(--espace-xs);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.actu-cine h3 a{
+    color: var(--color-orange-darker);
+    text-decoration: none;
+}
+
+/* Section 6 : bannière de pub centrée */
+
+.section-6{
+    padding: var(--espace-l) var(--espace-s);
+}
+
+.pub img{
+    display: block;
+    margin: 0 auto;
+}
+
+/* Pied de page */
+
+.footer-bloc-1{
+    max-width: var(--largeur-site);
+    margin: 0 auto;
+    padding: var(--espace-m) var(--espace-s);
+    border-top: 1px solid var(--color-bleu-ciel);
+    font-size: var(--font-size-s);
+    line-height: 1.8;
+}
+
+.footer-bloc-1 ul,
+.programme-cine-footer ul{
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.footer-bloc-1 a{
+    color: var(--color-bleu-roi);
+    text-decoration: none;
+}
+
+/* Séparateurs "|" entre les liens : li + li vise chaque li précédé d'un autre li, donc pas le premier.
+   La seconde ligne content ajoute un texte alternatif vide pour que les lecteurs d'écran ne lisent pas "barre verticale" ;
+   les navigateurs qui ne la comprennent pas gardent la première. */
+
+.footer-bloc-1 li + li::before,
+.programme-cine-footer li + li::before{
+    content: "|";
+    content: "|" / "";
+    margin: 0 var(--espace-xs);
+}
+
+/* Fond bleu sur toute la largeur de l'écran, contenu limité à la largeur du site :
+   le padding latéral vaut la moitié de l'espace restant (et au moins --espace-s) */
+
+.footer-bloc-2,
+.footer-bloc-3{
+    background-color: var(--color-bleu-roi);
+    color: var(--color-white);
+    padding: var(--espace-l) max(var(--espace-s), calc((100% - var(--largeur-site)) / 2));
+}
+
+.footer-bloc-2{
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-l);
+    padding-bottom: 0;
+}
+
+.footer-bloc-elem-1{
+    display: flex;
+    align-items: center;
+    gap: var(--espace-s);
+}
+
+.footer-bloc-elem-1 img{
+    display: block;
+    width: 6rem;
+}
+
+.footer-bloc-elem-1 h2{
+    font-size: 1.5rem;
+    line-height: 1.3;
+    padding-left: var(--espace-s);
+    border-left: 1px solid var(--color-white);
+}
+
+.footer-bloc-elem-2{
+    font-size: var(--font-size-s);
+    line-height: 1.5;
+}
+
+.footer-bloc-elem-2 img{
+    display: block;
+    width: 2rem;
+    margin: var(--espace-s) 0;
+}
+
+.footer-bloc-3{
+    font-size: var(--font-size-s);
+    line-height: 1.6;
+}
+
+.footer-bloc-3 p{
+    margin: var(--espace-s) 0;
+}
+
+.programme-cine-footer a{
+    color: var(--color-white);
+}
+
+/* FIN DU CODE GÉNÉRÉ PAR CLAUDE (IA), PARTIE MOBILE */
+
 @media only screen and (min-width: 1024px) {
+    /* Pour masquer les éléments présents sur mobile */
+
+    .search-bar-mobile{
+        display: none;
+    }
+
+    .menu-principal-prime{
+        display: none;
+    }
+
     /* Header pour Desktop */
 
     /* Style pour le logo du site dans le header */
@@ -539,15 +931,114 @@ main{
         padding: var(--espace-s);
     }
 
-    /* Pour masquer les éléments présents sur mobile */
+}
 
-    .search-bar-mobile{
+/* ==================================================================== */
+/* CODE GÉNÉRÉ PAR CLAUDE (IA) LE 02/12/2026 : PARTIE ORDINATEUR         */
+/* Reste de la page (ex-TODO 3.4), à partir de 1024 px                   */
+/* ==================================================================== */
+
+@media only screen and (min-width: 1024px) {
+
+    /* Section 2 : chiffre à gauche, pilules au centre, texte à droite, dans un cadre bleu */
+
+    .section-2{
+        display: flex;
+        align-items: center;
+        gap: var(--espace-l);
+        text-align: left;
+        border: 1px solid var(--color-bleu-azur-vif);
+        margin-top: var(--espace-l);
+        padding: var(--espace-l);
+    }
+
+    .nombre-films p{
+        text-align: right;
+        font-size: 2.5rem;
+        margin-bottom: 0;
+    }
+
+    .more-infos{
+        flex-grow: 1;
+    }
+
+    .infos-cine-1{
+        display: grid;
+        grid-template-columns: 14rem 1fr;
+        gap: var(--espace-l);
+        align-items: center;
+    }
+
+    .menu-infos-cine-1 ul{
+        margin: 0;
+        text-align: center;
+    }
+
+    .text-infos-cine-1 p{
+        margin-bottom: 0;
+    }
+
+    /* Sur ordinateur, offi.fr n'affiche pas cette liste de liens */
+
+    .menu-infos-cine-2{
         display: none;
     }
 
-    .menu-principal-prime{
-        display: none;
+    /* Section 3 : cadre orange et affiches plus grandes */
+
+    .section-3{
+        border: 1px solid var(--color-orange-darker);
+        border-bottom: 0;
+        margin-top: var(--espace-l);
+        padding: var(--espace-l);
+    }
+
+    .films-sorties-semaine figure{
+        width: 9.5rem;
+    }
+
+    /* Section 4 : les quatre blocs en deux colonnes */
+
+    .section-4{
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section-4 > section{
+        padding: var(--espace-l);
+    }
+
+    .film-vedette,
+    .film-avis-public article{
+        grid-template-columns: 9rem 1fr;
+    }
+
+    /* Section 5 : quatre actualités côte à côte */
+
+    .section-5{
+        grid-template-columns: repeat(4, 1fr);
+        padding: var(--espace-l) 0;
+    }
+
+    .section-6{
+        padding: var(--espace-l) 0;
+    }
+
+    /* Pied de page : logo et texte côte à côte */
+
+    .footer-bloc-2{
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+
+    .footer-bloc-elem-1{
+        flex-basis: 50%;
+    }
+
+    .footer-bloc-elem-2{
+        flex-basis: 45%;
     }
 }
 
-/* TODO 3.4 : reste de la page : filtres en pilules, sorties de la semaine, blocs colorés, avis du public, actualités, pied de page */
+/* FIN DU CODE GÉNÉRÉ PAR CLAUDE (IA) */
